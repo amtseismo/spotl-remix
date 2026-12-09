@@ -22,7 +22,7 @@ The Python package (`python/spotl/`) is a port of Charlie's MATLAB library and A
 
 ## How it works
 
-![Boussinesq schematic](docs/images/boussinesq_schematic.svg)
+![Boussinesq schematic](docs/images/boussinesq_schematic.png)
 
 Ocean tides exert pressure loads on the seafloor. At a buried receiver (e.g. a low-frequency earthquake source at 20–35 km depth), those loads produce stress via two contributions:
 
