@@ -112,7 +112,7 @@ svg = '''<svg width="100%" viewBox="0 0 680 450" role="img">
 <circle cx="210" cy="145" r="3.5" fill="#1a5276"/>
 <text x="510" y="135" text-anchor="start" font-size="12" fill="#444" font-family="sans-serif">Earth surface  (z = 0)</text>
 <line x1="210" y1="145" x2="468" y2="368" stroke="#2e7d32" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#arr2)"/>
-<text transform="rotate(41, 310, 248)" x="310" y="248" text-anchor="middle" font-size="13" font-weight="500" fill="#2e7d32" font-family="sans-serif">R = √(r² + z²)</text>
+<text x="0" y="248" text-anchor="middle" font-size="13" font-weight="500" fill="#2e7d32" font-family="sans-serif">R = √(r² + z²)</text>
 <line x1="210" y1="162" x2="468" y2="162" stroke="#555" stroke-width="1.4" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
 <text x="339" y="178" text-anchor="middle" font-size="12" fill="#444" font-family="sans-serif">r  (surface distance)</text>
 <line x1="496" y1="145" x2="496" y2="368" stroke="#555" stroke-width="1.4" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
@@ -157,8 +157,8 @@ ax.plot(lx, 0, 'v', ms=7, color='#1a5276', zorder=8)
 ax.annotate('', xy=(rx, rz), xytext=(lx, 0),
             arrowprops=dict(arrowstyle='->', color='#2e7d32', lw=1.6,
                             linestyle='dashed', connectionstyle='arc3,rad=0.0'))
-ax.text((lx+rx)/2 - 0.6, rz/2 + 0.3, 'R = √(r² + z²)',
-        fontsize=9, color='#2e7d32', ha='center', rotation=41,
+ax.text((lx+rx)/2 - 0.8, rz/2 + 0.2, 'R = √(r² + z²)',
+        fontsize=9, color='#2e7d32', ha='center',
         bbox=dict(boxstyle='round,pad=0.1', facecolor='white', edgecolor='none', alpha=0.85))
 
 # r arrow

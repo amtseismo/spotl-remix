@@ -22,7 +22,7 @@
 <circle cx="210" cy="145" r="3.5" fill="#1a5276"/>
 <text x="510" y="135" text-anchor="start" font-size="12" fill="#444" font-family="sans-serif">Earth surface  (z = 0)</text>
 <line x1="210" y1="145" x2="468" y2="368" stroke="#2e7d32" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#arr2)"/>
-<text transform="rotate(41, 310, 248)" x="310" y="248" text-anchor="middle" font-size="13" font-weight="500" fill="#2e7d32" font-family="sans-serif">R = √(r² + z²)</text>
+<text x="0" y="248" text-anchor="middle" font-size="13" font-weight="500" fill="#2e7d32" font-family="sans-serif">R = √(r² + z²)</text>
 <line x1="210" y1="162" x2="468" y2="162" stroke="#555" stroke-width="1.4" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
 <text x="339" y="178" text-anchor="middle" font-size="12" fill="#444" font-family="sans-serif">r  (surface distance)</text>
 <line x1="496" y1="145" x2="496" y2="368" stroke="#555" stroke-width="1.4" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
