@@ -13,10 +13,10 @@
 This repository has two layers:
 
 **Layer 1 — MATLAB port** (in `matlab/`)
-The original SPOTL package is a suite of Fortran programs by **Duncan Carr Agnew** (Scripps Institution of Oceanography, UCSD). **Charlie Sievers** (UNAVCO) ported the core SPOTL functionality to MATLAB, including the Green's function integration, harmonic tide prediction, and body tide computation. Charlie's full MATLAB library is included here with his permission. **Amanda Thomas** (University of Oregon) extended Charlie's MATLAB library to compute the full tidal stress tensor at buried receivers (the `get_tides.m` / `greens_func.m` additions) and applied it to LFE tidal triggering problems at the Mendocino Triple Junction, Cascadia, and Hawaii.
+The original SPOTL package is a suite of Fortran programs by **Duncan Carr Agnew** (Scripps Institution of Oceanography, UCSD). **Charlie Sievers** (UNAVCO) ported the core SPOTL functionality to MATLAB, including the Green's function integration, harmonic tide prediction, and body tide computation. Charlie's full MATLAB library is included here with his permission. **Amanda Thomas** (University of California, Davis) extended Charlie's MATLAB library to compute the full tidal stress tensor at buried receivers (the `get_tides.m` / `greens_func.m` additions) and applied it to tidal triggering problems at the Mendocino Triple Junction, Cascadia, and Hawaii.
 
 **Layer 2 — Python port** (in `python/`)
-The Python package (`python/spotl/`) is a port of Charlie's MATLAB library and Amanda's extensions, written to replicate MATLAB results without requiring a MATLAB license. Python output matches MATLAB/Octave output to std ratio **1.0000**.
+The Python package (`python/spotl/`) is a port of Charlie's MATLAB library and Amanda's extensions, written to replicate MATLAB results without requiring a MATLAB license. Python output agrees with MATLAB/Octave to better than 0.03% in amplitude and correlation > 0.9997 across all stress components in the published test cases.  Small residual differences (correlation > 0.9997) arise from differences in spline interpolation between scipy and MATLAB's cubic spline implementation, primarily affecting minor tidal constituents.
 
 ---
 
@@ -194,4 +194,4 @@ The Boussinesq buried-receiver solution:
 
 ## License
 
-MIT License — see [LICENSE](LICENSE). The original SPOTL Fortran code is freely available from D. C. Agnew (UCSD). Charlie Sievers' MATLAB port is shared here with his permission.
+MIT License — see [LICENSE](LICENSE). The original [SPOTL Fortran code](https://igppweb.ucsd.edu/~agnew/Spotl/spotlmain.html) is freely available from D. C. Agnew (UCSD). Charlie Sievers' MATLAB port is shared here with his permission.
