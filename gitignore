@@ -1,0 +1,29 @@
+# Generated Green's function files
+green.bou.*
+
+# Output data files
+mtj_*.dat
+cascadia_*.dat
+tides_for_aaron*.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Conda / pip
+*.egg-info/
+dist/
+build/
+.env
+
+# macOS
+.DS_Store
+
+# Spyder
+.spyproject/
+
+# Editor
+*.swp
+*.swo
