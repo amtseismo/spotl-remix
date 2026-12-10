@@ -6,16 +6,23 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Original SPOTL](https://img.shields.io/badge/based%20on-SPOTL%203.3-green.svg)](https://igppweb.ucsd.edu/~agnew/Spotl/spotlmain.html)
 
+
 ---
 
-## Lineage
+## About SPOTL
 
-This repository has two layers:
+[SPOTL](https://igppweb.ucsd.edu/~agnew/Spotl/spotlmain.html) (Some Programs for Ocean-Tide Loading) is a package of Fortran programs written by **Duncan Carr Agnew** (Scripps Institution of Oceanography, UCSD) for computing the load tides produced on the solid Earth by the ocean tides. It is designed to be flexible in combining different tidal and loading models — a particular strength is the ability to combine local and regional models without complicated boundary definitions. The package integrates global ocean tide models (including TPXO7.2, FES2004, GOT4.p7, and many local OSU models) over the sea surface using Farrell (1972) elastic Green's functions to give displacement, gravity, tilt, and strain at the surface. It also includes programs to convert computed loads into harmonic constants and to generate time-domain tidal predictions, as well as direct computation of solid-Earth body tides. SPOTL is freely available and has been in continuous development since 1981; this repository is based on **Version 3.3** (2012).
 
-**Layer 1 — MATLAB port** (in `matlab/`)
+---
+
+## History
+
+This repository has two parts:
+
+**Part I — MATLAB port** (in `matlab/`)
 The original SPOTL package is a suite of Fortran programs by **Duncan Carr Agnew** (Scripps Institution of Oceanography, UCSD). **Charlie Sievers** (UNAVCO) ported the core SPOTL functionality to MATLAB, including the Green's function integration, harmonic tide prediction, and body tide computation. Charlie's full MATLAB library is included here with his permission. **Amanda Thomas** (University of California, Davis) extended Charlie's MATLAB library to compute the full tidal stress tensor at buried receivers (the `get_tides.m` / `greens_func.m` additions) and applied it to tidal triggering problems at the Mendocino Triple Junction, Cascadia, and Hawaii.
 
-**Layer 2 — Python port** (in `python/`)
+**Part II — Python port** (in `python/`)
 The Python package (`python/spotl/`) is a port of Charlie's MATLAB library and Amanda's extensions, written to replicate MATLAB results without requiring a MATLAB license. Python output agrees with MATLAB/Octave to better than 0.03% in amplitude and correlation > 0.9997 across all stress components in the published test cases. Small residual differences arise from differences in spline interpolation between scipy and MATLAB's cubic spline implementation, primarily affecting minor tidal constituents.
 
 ---
@@ -77,9 +84,6 @@ spotl-remix/
 │       ├── combineTideStruct.m       Tide struct combination
 │       ├── greens_func.m             Depth Green's function (Amanda)
 │       ├── get_tides.m               Tidal stress driver (Amanda)
-│       ├── for_mtj.m                 MTJ example driver (Amanda)
-│       ├── for_cascadia.m            Cascadia example driver (Amanda)
-│       ├── for_hawaii.m              Hawaii example driver (Amanda)
 │       └── ...                       Full Charlie Sievers library
 ├── python/
 │   └── spotl/                        Python port of the MATLAB library
@@ -158,17 +162,6 @@ for_cascadia   % Cascadia
 ```
 
 Output is one file per location with an 8-line metadata header and stress columns in Pascals.
-
----
-
-## Validation
-
-Python outputs match MATLAB/Octave outputs verified on two published datasets:
-
-| Example | Samples | Std ratio (Python/MATLAB) | Min correlation |
-|---------|---------|--------------------------|-----------------|
-| MTJ family 1 | 245,472 | 1.0000 | 0.9997 |
-| Hawaii | 736,320 | 1.0000 | 0.9997 |
 
 ---
 
