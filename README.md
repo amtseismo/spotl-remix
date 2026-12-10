@@ -16,7 +16,7 @@ This repository has two layers:
 The original SPOTL package is a suite of Fortran programs by **Duncan Carr Agnew** (Scripps Institution of Oceanography, UCSD). **Charlie Sievers** (UNAVCO) ported the core SPOTL functionality to MATLAB, including the Green's function integration, harmonic tide prediction, and body tide computation. Charlie's full MATLAB library is included here with his permission. **Amanda Thomas** (University of California, Davis) extended Charlie's MATLAB library to compute the full tidal stress tensor at buried receivers (the `get_tides.m` / `greens_func.m` additions) and applied it to tidal triggering problems at the Mendocino Triple Junction, Cascadia, and Hawaii.
 
 **Layer 2 — Python port** (in `python/`)
-The Python package (`python/spotl/`) is a port of Charlie's MATLAB library and Amanda's extensions, written to replicate MATLAB results without requiring a MATLAB license. Python output agrees with MATLAB/Octave to better than 0.03% in amplitude and correlation > 0.9997 across all stress components in the published test cases.  Small residual differences (correlation > 0.9997) arise from differences in spline interpolation between scipy and MATLAB's cubic spline implementation, primarily affecting minor tidal constituents.
+The Python package (`python/spotl/`) is a port of Charlie's MATLAB library and Amanda's extensions, written to replicate MATLAB results without requiring a MATLAB license. Python output agrees with MATLAB/Octave to better than 0.03% in amplitude and correlation > 0.9997 across all stress components in the published test cases. Small residual differences arise from differences in spline interpolation between scipy and MATLAB's cubic spline implementation, primarily affecting minor tidal constituents.
 
 ---
 
@@ -45,7 +45,19 @@ The result is the six independent stress components in Pascals at 15-minute inte
 
 ![Green's function](docs/images/greens_function.png)
 
-*Near-field (distance < 10°) strain components from the Boussinesq half-space solution at z = 22 km depth. These replace the surface Farrell Green's functions for the near-field depth correction. See [`examples/03_boussinesq_greens/`](examples/03_boussinesq_greens/) for a step-by-step walkthrough.*
+*Near-field (distance < 10°) strain components from the Boussinesq half-space solution at z = 22 km depth. These replace the surface Farrell Green's functions for the near-field depth correction. See [`examples/04_boussinesq_greens/`](examples/04_boussinesq_greens/) for a step-by-step walkthrough.*
+
+---
+
+## Published results
+
+This code has been used in the following publications:
+
+| Study | Location | Reference |
+|-------|----------|-----------|
+| Tidal triggering of LFEs at the Mendocino Triple Junction | Northern California | Shelly et al. (2026), *Science* |
+| Tidal triggering of LFEs in Hawaii | Big Island, Hawaii | Wech et al. (2020), *Science* |
+| Tidal modulation of LFEs in Cascadia | Pacific Northwest | Royer et al. (2015), *JGR* |
 
 ---
 
@@ -57,38 +69,43 @@ spotl-remix/
 │   └── code/                         Charlie Sievers' MATLAB SPOTL library
 │       ├── nloadf.m                  Ocean load integration
 │       ├── hartid.m                  Harmonic tide time series
-│       ├── hartid.m                  Harmonic prediction
 │       ├── computeEarthTide.m        Body tide computation
 │       ├── makeStation.m             Station struct constructor
 │       ├── readGreensFunctionFile.m  Green's function reader
 │       ├── readTideModelFile.m       Tide model reader
 │       ├── readPolygonFile.m         Polygon reader
 │       ├── combineTideStruct.m       Tide struct combination
-│       ├── greens_func.m             Depth Green's function (Amanda edit)
-│       ├── get_tides.m               Tidal stress driver (Amanda edit)
-│       ├── lame_params.m             Elastic moduli helper (Amanda edit)
-│       ├── for_mtj.m                 MTJ example driver (Amanda edit)
-│       ├── for_cascadia.m            Cascadia example driver (Amanda edit)
-│       ├── for_aaron.m               Hawaii example driver (Amanda edit)
+│       ├── greens_func.m             Depth Green's function (Amanda)
+│       ├── get_tides.m               Tidal stress driver (Amanda)
+│       ├── for_mtj.m                 MTJ example driver (Amanda)
+│       ├── for_cascadia.m            Cascadia example driver (Amanda)
+│       ├── for_hawaii.m              Hawaii example driver (Amanda)
 │       └── ...                       Full Charlie Sievers library
 ├── python/
-│   ├── spotl/                        Python port of the MATLAB library
-│   │   ├── nloadf.py
-│   │   ├── hartid.py
-│   │   ├── greens_func.py
-│   │   └── ...
-│   ├── for_mtj.py                    MTJ driver
-│   ├── for_cascadia.py               Cascadia driver
-│   └── for_aaron.py                  Hawaii driver
+│   └── spotl/                        Python port of the MATLAB library
+│       ├── nloadf.py
+│       ├── hartid.py
+│       ├── greens_func.py
+│       └── ...
 ├── data/
 │   ├── tidmod/                       Ocean tide model files (OSU TPXO, Hawaii, US West Coast)
 │   ├── green/                        Farrell Green's function files
 │   ├── polys/                        Region polygon files
 │   └── lndsea/                       Land-sea database
 ├── examples/
-│   ├── 01_mendocino_triple_junction/
-│   ├── 02_hawaii/
-│   └── 03_boussinesq_greens/         Step-by-step physics walkthrough
+│   ├── 01_mendocino_triple_junction/ Shelly et al. (2026)
+│   │   ├── for_mtj.py
+│   │   └── README.md
+│   ├── 02_hawaii/                    Wech et al. (2020)
+│   │   ├── for_hawaii.py
+│   │   └── README.md
+│   ├── 03_cascadia/                  Royer et al. (2015)
+│   │   ├── for_cascadia.py
+│   │   ├── plot_cascadia_timeseries.py
+│   │   └── README.md
+│   └── 04_boussinesq_greens/         Step-by-step physics walkthrough
+│       ├── boussinesq_demo.py
+│       └── README.md
 ├── docs/
 │   └── MatlabSPOTL.pdf               Charlie Sievers' MATLAB SPOTL documentation
 ├── environment.yml
@@ -121,15 +138,23 @@ Or use the included `addDirectoryToPathRecursive.m` helper.
 
 **Python:**
 ```bash
-python python/for_aaron.py        # Hawaii example
-python python/for_mtj.py          # Mendocino Triple Junction
-python python/for_cascadia.py     # Cascadia (needs lfe_locations.npy)
+cd examples/01_mendocino_triple_junction
+python for_mtj.py          # Mendocino Triple Junction
+
+cd examples/02_hawaii
+python for_hawaii.py       # Hawaii
+
+cd examples/03_cascadia
+python for_cascadia.py     # Cascadia (needs lfe_locations.npy)
+python plot_cascadia_timeseries.py
 ```
 
 **MATLAB/Octave:**
 ```matlab
-cd matlab/code
-octave for_mtj.m    % (remove feval dispatch at top for Octave)
+addpath('/path/to/spotl-remix/matlab/code')
+for_mtj        % Mendocino Triple Junction
+for_hawaii     % Hawaii
+for_cascadia   % Cascadia
 ```
 
 Output is one file per location with an 8-line metadata header and stress columns in Pascals.
@@ -177,7 +202,7 @@ If you use this code, please cite the original SPOTL:
 }
 ```
 
-The MATLAB port is due to Charlie Sievers (UNAVCO). The buried-receiver tidal stress extension and Python port are due to Amanda Thomas (University of Oregon).
+The MATLAB port is due to Charlie Sievers (UNAVCO). The buried-receiver tidal stress extension and Python port are due to Amanda Thomas (University of California, Davis).
 
 The Boussinesq buried-receiver solution:
 
